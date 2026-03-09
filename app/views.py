@@ -1,7 +1,9 @@
+import os
+
 from django.http import HttpResponse
 from django.shortcuts import render, reverse
 from datetime import datetime
-import os
+
 
 
 def home_view(request):
@@ -14,8 +16,6 @@ def home_view(request):
         'Показать содержимое рабочей директории': reverse('workdir')
     }
     
-    # context и параметры render менять не нужно
-    # подбробнее о них мы поговорим на следующих лекциях
     context = {
         'pages': pages
     }
@@ -23,13 +23,12 @@ def home_view(request):
 
 
 def time_view(request):
-    # обратите внимание – здесь HTML шаблона нет, 
-    # возвращается просто текст
     current_time = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
     msg = f'Текущее время: {current_time}'
     return HttpResponse(msg)
 
 
 def workdir_view(request):
-    files = os.listdir('.')
-    return HttpResponse(', '.join(files))
+    files = '\n'.join(os.listdir('.'))
+    msg = f'Список файлов в рабочей директории:\n {files}'
+    return HttpResponse(msg)
